@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Header
-from typing import Optional
+from pydantic import BaseModel
 
 app = FastAPI()
 
