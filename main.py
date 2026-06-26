@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Header
+from typing import Optional
 
 app = FastAPI()
 
@@ -7,5 +8,5 @@ async def read_root():
     return {"message": "Hello World"}
 
 @app.get('/greet/{name}')
-async def greet_name(name:str) -> dict:
-    return {"message":f"Hello {name}"}
+async def greet_name(name:str, last_name:str = "vazquez", user_agent: str | None = Header(None)) -> dict:
+    return {"message":f"Hello {name} {last_name} {user_agent}"}
